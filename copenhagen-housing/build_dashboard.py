@@ -539,6 +539,11 @@ EXPLORE_JS = """
   });
   window.CPHStars.onChange(apply);
   window.__exApply=apply;   // let the viewing planner refresh pin states after it loads
+  // --- default filters on first load (areas / rooms / size) ---
+  ['koebenhavn_k','vesterbro','frederiksberg_c','oesterbro','noerrebro'].forEach(function(k){ if(labels[k]) sel.add(k); });
+  ['3','4','5+'].forEach(function(v){ roomsSel.add(v); });
+  $('f-smin').value='85'; $('f-smax').value='130';
+  syncChips(); syncRooms();
   apply();
 })();
 </script>
@@ -643,6 +648,9 @@ tbody tr:last-child td{border-bottom:none;}
 td.gap-lo{color:var(--pos);font-weight:600;} td.gap-hi{color:var(--ink2);}
 .lowconf{color:var(--muted);font-size:11px;}
 table a{color:var(--accent);text-decoration:none;font-weight:500;} table a:hover{text-decoration:underline;}
+/* already-clicked listing links go muted (browser history; color-only per :visited rules) */
+table a:visited{color:var(--muted);font-weight:400;}
+.leaflet-popup-content a:visited{color:var(--muted);}
 .glink{display:inline-block;margin-left:4px;color:var(--muted);font-size:13px;text-decoration:none;}
 .glink:hover{color:var(--accent);}
 .filters .chk{flex-direction:row;align-items:center;gap:7px;font-size:13px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--ink2);align-self:center;padding-bottom:9px;cursor:pointer;}
