@@ -925,6 +925,11 @@ SOLD_JS = """
     window.CPHStars.toggle(k, x?saveData(x):{t:'sold'});
   });
   window.CPHStars.onChange(render);
+  // --- default filters on first load (areas / rooms / size), matching For sale ---
+  ['koebenhavn_k','vesterbro','frederiksberg_c','oesterbro','noerrebro'].forEach(function(k){ if(labels[k]) sel.add(k); });
+  ['3','4','5+'].forEach(function(v){ roomsSel.add(v); });
+  $('sf-smin').value='85'; $('sf-smax').value='130';
+  sync(); syncRooms();
   render();
 })();
 </script>
